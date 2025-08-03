@@ -1,0 +1,60 @@
+// import dotenv from 'dotenv';
+// dotenv.config();
+
+// import { VertexAI } from '@google-cloud/vertexai';
+
+// const vertexAI = new VertexAI({
+//   project: process.env.PROJECT_ID,
+//   location: process.env.REGION,
+// });
+
+// const model = vertexAI.getGenerativeModel({
+//   model: process.env.MODEL_ID,
+//   generationConfig: {
+//     temperature: 0.7,
+//     maxOutputTokens: 256,
+//     topP: 0.9,
+//     topK: 40,
+//   },
+// });
+
+// export async function getPlaylistFromMood(moodText, vad = null) {
+//   let prompt = `Tôi đang cảm thấy: "${moodText}".`;
+//   if (vad) {
+//     prompt += ` Các thông số cảm xúc là: Valence=${vad.valence}, Arousal=${vad.arousal}, Dominance=${vad.dominance}.`;
+//   }
+//   prompt += " Hãy gợi ý 5 playlist phù hợp (gồm tên playlist, mô tả ngắn và thể loại nhạc).";
+
+//   const response = await model.generateContent(prompt);
+//   const result = response.response.candidates[0].content.parts[0].text;
+//   return result;
+// }
+
+// functions/index.js
+// import express from "express";
+// import cors from "cors";
+// import dotenv from "dotenv";
+// import { onRequest } from "firebase-functions/v2/https";
+// import { getSearchKeywordsFromMood } from "./vertexHelper.js";
+
+// dotenv.config();
+
+// const app = express();
+// app.use(cors({ origin: true }));
+// app.use(express.json());
+
+// app.post("/getPlaylist", async (req, res) => {
+//   const { moodText, vad } = req.body;
+
+//   if (!moodText) {
+//     return res.status(400).json({ error: "moodText is required" });
+//   }
+
+//   try {
+//     const playlist = await getSearchKeywordsFromMood(moodText, vad);
+//     res.json({ result: playlist });
+//   } catch (err) {
+//     console.error("VertexAI Error:", err);
+//     res.status(500).json({ error: "Failed to generate playlist", detail: err.message });
+//   }
+// });
